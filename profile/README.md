@@ -36,7 +36,7 @@ It’s a lightweight, open, and reproducible Linux platform made to deliver the 
 - 🧩 **Lightweight & fast** — minimal footprint, tuned build pipelines  
 - 🔧 **Modular user space** — `/userdata` for saves, settings, and packages  
 - 🧠 **Multi-architecture support** — ARM (32/64), RISC-V 64, and x86_64  
-- 🧰 **Fully open source** — transparent build system and clean codebase  
+- 🧰 **Open build system** — public Buildroot tree, reproducible images  
 
 ---
 
@@ -57,12 +57,9 @@ REG Linux runs on a wide variety of open devices:
 
 | Repository | Description |
 |-------------|-------------|
-| [**REG-Linux**](https://github.com/REG-Linux/REG-Linux) | Core build system and OS definition |
-| **reglinux-scripts** | Tools, packaging helpers, and image generation utilities |
-| **reglinux-system** | Base overlays, configuration, and runtime setup |
-| **reglinux-docs** | Documentation, changelogs, and developer guides |
-
-*(More repositories will become public as the ecosystem grows.)*
+| [**REG-Linux**](https://github.com/REG-Linux/REG-Linux) | The OS: build system, board support, package recipes, overlays and scripts (GPL-2.0-or-later) |
+| [**REG-Station-binaries**](https://github.com/REG-Linux/REG-Station-binaries) | Releases of REG-Station, the REG-Linux frontend |
+| [**regmsg-binaries**](https://github.com/REG-Linux/regmsg-binaries) | Releases of regmsg, the REG-Linux system daemon |
 
 ---
 
@@ -91,8 +88,17 @@ make h700-build
 
 ## 📜 License
 
-REG Linux and its components are released under open-source licenses (GPL-2.0, MIT, or similar).  
-Check each repository for license details.
+REG Linux is built from open-source software. REG-Station and regmsg are proprietary freeware.
+
+| Part | License |
+|------|---------|
+| The OS and build tree: board support, recipes, configurations, overlays, scripts | GPL-2.0-or-later. Patches follow the license of the software they patch |
+| Everything it builds: kernel, emulators, libraries… | Each package's own open-source license (`make legal-info`) |
+| **REG-Station** (frontend) and **regmsg** (system daemon) | Proprietary freeware: free of charge, shipped in every image, binaries published on GitHub. Their open-source parts and notices ship in every image |
+| Some firmware and GPU drivers | Vendor binaries under their own licenses |
+
+You may customise your own system. REG-Station and regmsg may not be redistributed modified or outside REG-Linux.
+Details: [REG-Station](https://github.com/REG-Linux/REG-Station-binaries/blob/main/LICENSE.md) · [regmsg](https://github.com/REG-Linux/regmsg-binaries/blob/main/LICENSE.md)
 
 ---
 
